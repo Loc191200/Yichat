@@ -1,0 +1,169 @@
+<!--
+Program name: YiChat.html
+Author: Hannah Loc Tran
+Date created: 09/30/2025
+Date last edited: 
+Version: 1.0
+Description: a customer's evaluation-recommendation form build toward YiCha Coffee & Tea shop
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YiChat_Evaluation Form</title>
+  <link href="YiChat.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fff8;
+      padding: 20px;
+      color: #333;
+    }
+
+    .header {
+      text-align: center;
+      padding: 10px;
+      background-color: darkgreen;
+      color: white;
+      border-radius: 10px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: darkgreen;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: seagreen;
+    }
+
+    .thank-you-message {
+      display: none;
+      text-align: center;
+      margin-top: 50px;
+      font-size: 20px;
+      color: darkgreen;
+    }
+
+    img {
+      display: block;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h2>YiCha Tea & Coffee</h2>
+  </div>
+
+  <img src="Yicha_logo.png" alt="YiChat logo" width="250">
+
+  <h1 style="text-align:center; color:darkgreen; font-family:Georgia, 'Times New Roman', Times, serif;">
+    YiChat Customer Feedback and Recommendations
+  </h1>
+
+  <!-- Feedback Form -->
+  <form id="yichatForm" action="https://formspree.io/f/mdkwlgga" method="POST">
+    <label for="name">Full Name:</label>
+    <input type="text" name="name" id="name" placeholder="Enter your name" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" name="email" id="email" placeholder="Enter your email" required>
+    
+     <label for="quality">Drink Quality:</label>
+    <select name="quality" id="quality" required>
+      <option value="">Select</option>
+      <option value="Excellent">Excellent</option>
+      <option value="Good">Good</option>
+      <option value="Average">Average</option>
+      <option value="Poor">Poor</option>
+    </select>
+
+    <label for="service">Customer Service Experiences:</label>
+    <select name="service" id="service" required>
+      <option value="">Select</option>
+      <option value="Excellent">Excellent</option>
+      <option value="Good">Good</option>
+      <option value="Average">Average</option>
+      <option value="Poor">Poor</option>
+    </select>
+
+    <label for="experience">Overall Experience:</label>
+    <select name="experience" id="experience" required>
+      <option value="">Select</option>
+      <option value="Excellent">Excellent</option>
+      <option value="Good">Good</option>
+      <option value="Average">Average</option>
+      <option value="Poor">Poor</option>
+    </select>
+
+    <label for="favorite">Your Favorite Drink:</label>
+    <input type="text" name="favorite" id="favorite" placeholder="Your favorite drink">
+
+    <label for="feedback">Your Feedback / Suggestions for Improvement?</label>
+    <textarea name="feedback" id="feedback" rows="4" placeholder="Tell us what you think..."></textarea>
+
+    <label for="seasonal">Any seasonal drink recommendations?</label>
+    <textarea name="seasonal" id="seasonal" rows="4" placeholder="Any drink recommendations for us?"></textarea>
+
+    <label for="phone">Phone Number (If you would like us to contact regarding any issue/problem):</label>
+    <input type="number" name="phone" id="phone" placeholder="Enter your phone number">
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+
+  <!-- Thank You Message -->
+  <div class="thank-you-message" id="thankYouMessage">
+    <h2>Thank you for your feedback! ☕</h2>
+    <p>We truly appreciate your time and support.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('yichatForm');
+    const thankYouMessage = document.getElementById('thankYouMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.reset();
+        form.style.display = 'none';
+        thankYouMessage.style.display = 'block';
+      } else {
+        alert('There was an issue submitting your feedback. Please try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
